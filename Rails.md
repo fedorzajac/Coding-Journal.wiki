@@ -1,2 +1,45 @@
 ### new rails project
 `$ rails new app_name`
+
+### multiple checkbox select
+```bash
+rails g model model_name myCheckbox:text
+# or
+rails g migration AddSelectAndCheckbox2ToArticle myCheckbox:text
+rake db_migrate
+```
+`new.html.erb`
+```erb
+<div>
+    <%= form.label :myCheckbox, "Male" %>
+    <%= form.check_box :myCheckbox,{multiple: true},"Male", nil  %>
+    <%= form.label :myCheckbox, "Female" %>
+    <%= form.check_box :myCheckbox,{multiple: true},"Female", nil  %>
+  </div>
+```
+`checkbox_controller.rb`
+```ruby
+def new
+    @article = Article.new
+  end
+
+  def create
+    @article = Article.new(article_params)
+
+    if @article.save
+      redirect_to @article
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+private
+    def article_params
+      params.require(:article).permit(:title, :body, :mySelect, myCheckbox: [])
+    end
+```
+`model`
+```
+...
+serialize :myCheckbox, Array
+...
+```
