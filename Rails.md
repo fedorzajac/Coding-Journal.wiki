@@ -43,3 +43,5 @@ private
 serialize :myCheckbox, Array
 ...
 ```
+## Links
+https://guides.rubyonrails.org/getting_started.html
