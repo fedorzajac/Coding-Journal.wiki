@@ -8,6 +8,25 @@ rails g model model_name myCheckbox:text
 rails g migration AddSelectAndCheckbox2ToArticle myCheckbox:text
 rake db_migrate
 ```
+
+### rails activerecord datatypes
+```
+
+    :primary_key
+    :string
+    :text
+    :integer
+    :bigint
+    :float
+    :decimal
+    :numeric
+    :datetime
+    :time
+    :date
+    :binary
+    :boolean
+```
+
 `new.html.erb`
 ```erb
 <div>
