@@ -1,6 +1,17 @@
 ### new rails project
 `$ rails new app_name`
 
+### rails mongo turbo
+```
+rails new turbo_demo --skip-bundle --skip-active-record --skip-test --skip-system-test && cd turbo_demo
+bundle add mongoid
+rails g mongoid:config
+rails g scaffold post title:string content:text
+rails importmap:install # to use turbo
+rails turbo:install # to configure turbo
+rails s
+```
+
 ### multiple checkbox select
 ```bash
 rails g model model_name myCheckbox:text
